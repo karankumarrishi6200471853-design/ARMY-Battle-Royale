@@ -1,0 +1,40 @@
+ARMY – 3D Mobile Battle Royale (Android APK Build Instructions)
+================================================================
+
+App Name:   ARMY
+Package ID: com.army.battleroyale
+Orientation: sensorLandscape (Horizontal Left & Right)
+
+PREREQUISITES (on Windows / macOS / Linux PC):
+- Node.js 18+ (Node 20/22 LTS recommended)
+- JDK 17
+- Android Studio (Android SDK Platform 35 + Build Tools)
+
+1. INSTALL DEPENDENCIES & SYNC ANDROID PROJECT
+   npm install
+   npm run build
+   node scripts/configure-android.mjs
+   npx cap sync android
+
+2. BUILD DEBUG APK (Fastest, ready to install via USB or Files app)
+   cd android
+   ./gradlew assembleDebug        # On Windows PowerShell: .\gradlew.bat assembleDebug
+
+   Compiled Debug APK output:
+   android/app/build/outputs/apk/debug/ARMY-Battle-Royale-debug.apk
+
+3. BUILD RELEASE APK (Self-Signed, no Play Store needed)
+   a) Generate a keystore once:
+      keytool -genkey -v -keystore army-release.jks -alias army_key -keyalg RSA -keysize 2048 -validity 10000
+   b) In Android Studio (npx cap open android):
+      Build -> Generate Signed Bundle / APK -> APK -> select army-release.jks
+
+4. INSTALL ON ANDROID PHONE (Sideload)
+   - Via ADB: adb install -r android/app/build/outputs/apk/debug/ARMY-Battle-Royale-debug.apk
+   - Without PC: Copy the .apk to your phone and tap it in the Android Files app
+     (enable "Install unknown apps" when prompted).
+
+5. ONLINE MULTIPLAYER SERVER (Human Players Only)
+   Run the server: NODE_ENV=production PORT=3000 npm start
+   In the game, open Online Lobby -> Server URL and set:
+   wss://your-domain.com/ws  (or ws://<YOUR_PC_LAN_IP>:3000/ws on local Wi-Fi)

@@ -1,0 +1,6 @@
+{
+  "name": "ARMY – 3D Mobile Battle Royale",
+  "description": "Original lightweight 3D Battle Royale game with third-person tactical combat, vehicles, weapon attachments, AI bots, and WebSocket multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
